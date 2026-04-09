@@ -1,0 +1,71 @@
+# Phoenix RecSys - Model Configuration
+
+data:
+  train_dir: "data/train"
+  val_dir: "data/val"
+  max_seq_len: 50          # max user interaction history length
+  num_negatives: 7         # hard negatives per positive
+
+retrieval:
+  embedding_dim: 128
+  user_tower:
+    num_users: 1000000
+    user_id_dim: 128
+    num_age_buckets: 10
+    num_genders: 3
+    num_locales: 50
+    transformer_layers: 2
+    transformer_heads: 4
+    transformer_dim: 128
+    mlp_hidden: 256
+  item_tower:
+    num_items: 5000000
+    item_id_dim: 128
+    text_input_dim: 384     # sentence-transformer output
+    image_input_dim: 512    # CLIP ViT output
+    num_categories: 500
+    num_languages: 50
+    mlp_hidden: 256
+    use_multimodal: true
+  training:
+    batch_size: 4096
+    lr: 1.0e-3
+    weight_decay: 1.0e-5
+    epochs: 10
+    warmup_steps: 1000
+    temperature: 0.05       # InfoNCE temperature
+
+ranking:
+  transformer:
+    num_layers: 6
+    hidden_dim: 512
+    num_heads: 8
+    dropout: 0.1
+    max_candidates: 200
+  task_weights:
+    click: 1.0
+    like: 3.0
+    reply: 5.0
+    share: 5.0
+    follow: 8.0
+    negative: -10.0
+    dwell_time: 0.5
+    scroll_depth: 0.3
+  training:
+    batch_size: 256
+    lr: 5.0e-4
+    weight_decay: 1.0e-4
+    epochs: 5
+    warmup_steps: 2000
+
+ann_index:
+  type: "IVF_PQ"
+  nlist: 4096              # number of Voronoi cells
+  m: 16                    # number of sub-quantizers
+  nprobe: 64               # cells to search at query time
+  top_k: 500               # candidates to retrieve
+
+exploration:
+  thompson_sampling: true
+  perturbation_epsilon: 0.05
+  exploration_slots_ratio: 0.1

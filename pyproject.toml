@@ -1,0 +1,42 @@
+[project]
+name = "phoenix-recsys"
+version = "0.1.0"
+description = "Generative recommendation system inspired by X/Phoenix architecture"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "transformers>=4.38",
+    "sentence-transformers>=2.5",
+    "faiss-cpu>=1.7.4",
+    "onnxruntime>=1.17",
+    "fastapi>=0.110",
+    "uvicorn[standard]",
+    "redis>=5.0",
+    "polars>=0.20",
+    "duckdb>=0.10",
+    "pyarrow>=15.0",
+    "pydantic>=2.6",
+    "open-clip-torch>=2.24",
+    "Pillow>=10.0",
+    "prometheus-client>=0.20",
+    "structlog>=24.1",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+gpu = ["faiss-gpu>=1.7.4", "onnxruntime-gpu>=1.17"]
+streaming = ["confluent-kafka>=2.3"]
+dev = ["pytest>=8.0", "ruff>=0.3", "mypy>=1.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.mypy]
+python_version = "3.10"
+strict = true

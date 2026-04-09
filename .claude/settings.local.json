@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"https://api.github.com/repos/twitter/the-algorithm\")",
+      "Bash(curl -s \"https://api.github.com/repos/twitter/the-algorithm-ml\")",
+      "Bash(curl -s \"https://api.github.com/search/repositories?q=twitter+generative+recommendation&sort=stars&per_page=5\")",
+      "WebSearch",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(taskkill //F //IM python.exe)",
+      "Bash(MODEL_CONFIG=configs/model_config_small.yaml timeout 15 python -m uvicorn src.serving.api:app --host 127.0.0.1 --port 8000)",
+      "Bash(curl -s http://127.0.0.1:8000/health)",
+      "Bash(curl -s \"http://127.0.0.1:8000/recommend/42?top_k=5\")",
+      "Bash(MODEL_CONFIG=configs/model_config_small.yaml python -m uvicorn src.serving.api:app --host 127.0.0.1 --port 8001)",
+      "Bash(curl -s http://127.0.0.1:8001/health)",
+      "Bash(curl -s \"http://127.0.0.1:8001/recommend/42?top_k=5\")",
+      "Bash(curl -s \"http://127.0.0.1:8001/recommend/100?top_k=3\")",
+      "Bash(pip freeze:*)"
+    ]
+  }
+}

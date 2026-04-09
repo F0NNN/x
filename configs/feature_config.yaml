@@ -1,0 +1,65 @@
+# Phoenix RecSys - Feature Configuration
+
+user_features:
+  static:
+    - name: user_id
+      type: categorical
+      source: batch
+    - name: age_bucket
+      type: categorical
+      source: batch
+    - name: gender
+      type: categorical
+      source: batch
+    - name: locale
+      type: categorical
+      source: batch
+  realtime:
+    - name: clicks_1h
+      type: numerical
+      source: redis
+    - name: likes_1h
+      type: numerical
+      source: redis
+    - name: impressions_1h
+      type: numerical
+      source: redis
+    - name: active_minutes_1h
+      type: numerical
+      source: redis
+
+item_features:
+  static:
+    - name: item_id
+      type: categorical
+      source: batch
+    - name: category
+      type: categorical
+      source: batch
+    - name: language
+      type: categorical
+      source: batch
+    - name: author_id
+      type: categorical
+      source: batch
+    - name: text_embedding
+      type: embedding
+      dim: 384
+      source: batch
+    - name: image_embedding
+      type: embedding
+      dim: 512
+      source: batch
+  aggregate:
+    - name: likes_count_log
+      type: numerical
+      source: batch
+    - name: reply_rate
+      type: numerical
+      source: batch
+    - name: share_rate
+      type: numerical
+      source: batch
+    - name: age_hours
+      type: numerical
+      source: batch

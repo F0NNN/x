@@ -1,0 +1,6 @@
+﻿checkpoints/
+data/
+data_small/
+models/
+*.pt
+*.bin

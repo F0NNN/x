@@ -1,0 +1,71 @@
+# Small config for CPU quick test (~1000 samples)
+
+data:
+  train_dir: "data_small/train"
+  val_dir: "data_small/val"
+  max_seq_len: 5
+  num_negatives: 3
+  max_ranking_samples: 200
+
+retrieval:
+  embedding_dim: 32
+  user_tower:
+    num_users: 500
+    num_age_buckets: 10
+    num_genders: 3
+    num_locales: 20
+    transformer_layers: 1
+    transformer_heads: 2
+    transformer_dim: 32
+    mlp_hidden: 64
+  item_tower:
+    num_items: 2000
+    item_id_dim: 32
+    text_input_dim: 384
+    image_input_dim: 512
+    num_categories: 50
+    num_languages: 10
+    mlp_hidden: 64
+    use_multimodal: false
+  training:
+    batch_size: 64
+    lr: 1.0e-3
+    weight_decay: 1.0e-5
+    epochs: 3
+    warmup_steps: 10
+    temperature: 0.05
+
+ranking:
+  transformer:
+    num_layers: 1
+    hidden_dim: 32
+    num_heads: 2
+    dropout: 0.0
+    max_candidates: 10
+  task_weights:
+    click: 1.0
+    like: 3.0
+    reply: 5.0
+    share: 5.0
+    follow: 8.0
+    negative: -10.0
+    dwell_time: 0.5
+    scroll_depth: 0.3
+  training:
+    batch_size: 8
+    lr: 5.0e-4
+    weight_decay: 1.0e-4
+    epochs: 2
+    warmup_steps: 3
+
+ann_index:
+  type: "Flat"
+  nlist: 32
+  m: 8
+  nprobe: 8
+  top_k: 100
+
+exploration:
+  thompson_sampling: true
+  perturbation_epsilon: 0.05
+  exploration_slots_ratio: 0.1

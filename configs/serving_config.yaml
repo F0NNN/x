@@ -1,0 +1,29 @@
+# Phoenix RecSys - Serving Configuration
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+
+redis:
+  url: "redis://localhost:6379"
+  feature_ttl: 3600        # user feature cache TTL (seconds)
+  kv_cache_ttl: 300        # transformer KV cache TTL
+  score_cache_ttl: 60      # ranking score cache TTL
+
+models:
+  retrieval_path: "models/retrieval/two_tower.pt"
+  ranking_path: "models/ranking/ranker.onnx"
+  user_tower_path: "models/retrieval/user_tower.pt"
+  faiss_index_path: "models/retrieval/faiss.index"
+
+pipeline:
+  retrieval_top_k: 500
+  prerank_top_k: 100
+  final_top_k: 30
+  max_ranking_batch: 50    # candidates per ranking forward pass
+
+onnx:
+  quantize: true
+  quantize_type: "int8_dynamic"
+  optimization_level: 99   # all optimizations

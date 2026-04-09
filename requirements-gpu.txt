@@ -1,0 +1,23 @@
+# =============================================================
+#  Phoenix RecSys - GPU 額外依賴
+# =============================================================
+#
+#  使用方式:
+#    1. 先安裝基礎依賴:
+#       pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu124
+#
+#    2. 再安裝 GPU 加速組件:
+#       pip install -r requirements-gpu.txt
+#
+#  注意:
+#    - 需要 NVIDIA GPU + CUDA 12.x 驅動
+#    - PyTorch 會自動從 --extra-index-url 安裝 CUDA 版本
+#    - faiss-gpu 和 onnxruntime-gpu 會替換對應的 CPU 版本
+#
+# =============================================================
+
+# FAISS GPU 版本 (替換 faiss-cpu)
+faiss-gpu>=1.7.4
+
+# ONNX Runtime GPU 版本 (替換 onnxruntime)
+onnxruntime-gpu>=1.17
